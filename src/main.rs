@@ -1,5 +1,6 @@
 #![recursion_limit = "256"]
 
+mod data;
 mod model;
 
 use crate::model::ModelConfig;
