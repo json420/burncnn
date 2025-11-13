@@ -18,6 +18,28 @@ pub struct Model<B: Backend> {
     activation: Relu,
 }
 
+impl<B: Backend> Model<B> {
+    pub fn forward(&self, images: Tensor<B, 3>) -> Tensor<B, 2> {
+        let [batch_size, height, width] = images.dims();
+
+        let x = images.reshape([batch_size, 1, height, width]);
+
+        let x = self.conv1.forward(x);
+        let x = self.dropout.forward(x);
+        let x = self.conv2.forward(x);
+        let x = self.dropout.forward(x);
+        let x = self.activation.forward(x);
+
+        let x = self.pool.forward(x);
+        let x = x.reshape([batch_size, 16 * 8 * 8]);
+        let x = self.linear1.forward(x);
+        let x = self.dropout.forward(x);
+        let x = self.activation.forward(x);
+
+        self.linear2.forward(x)
+    }
+}
+
 #[derive(Config, Debug)]
 pub struct ModelConfig {
     num_classes: usize,
