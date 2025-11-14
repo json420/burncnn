@@ -2,6 +2,7 @@
 
 mod data;
 mod model;
+mod training;
 
 use crate::model::ModelConfig;
 use burn::backend::Wgpu;
