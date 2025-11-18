@@ -8,7 +8,7 @@ mod training;
 use crate::{model::ModelConfig, training::TrainingConfig};
 use burn::{
     backend::{Autodiff, Wgpu},
-    data::dataloader::Dataset,
+    data::dataset::Dataset,
     optim::AdamConfig,
 };
 
