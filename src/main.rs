@@ -6,26 +6,24 @@ mod model;
 mod training;
 
 use crate::{model::ModelConfig, training::TrainingConfig};
-use burn::{
-    backend::{Autodiff, Wgpu},
-    data::dataset::Dataset,
-    optim::AdamConfig,
-};
+use burn::{data::dataset::Dataset, optim::AdamConfig, prelude::*};
 
 fn main() {
-    println!("Hello, world!");
+    // Create a default Wgpu-backed device.
+    let device = Device::wgpu(Default::default());
 
-    type MyBackend = Wgpu<f32, i32>;
-    type MyAutodiffBackend = Autodiff<MyBackend>;
-
-    let device = burn::backend::wgpu::WgpuDevice::default();
+    // All the training artifacts will be saved in this directory
     let artifact_dir = "target/guide";
-    crate::training::train::<MyAutodiffBackend>(
+
+    // Train the model
+    training::train(
         artifact_dir,
         TrainingConfig::new(ModelConfig::new(10, 512), AdamConfig::new()),
         device.clone(),
     );
-    crate::inference::infer::<MyBackend>(
+
+    // Infer the model
+    inference::infer(
         artifact_dir,
         device,
         burn::data::dataset::vision::MnistDataset::test()

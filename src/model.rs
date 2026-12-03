@@ -8,18 +8,18 @@ use burn::{
 };
 
 #[derive(Module, Debug)]
-pub struct Model<B: Backend> {
-    conv1: Conv2d<B>,
-    conv2: Conv2d<B>,
+pub struct Model {
+    conv1: Conv2d,
+    conv2: Conv2d,
     pool: AdaptiveAvgPool2d,
     dropout: Dropout,
-    linear1: Linear<B>,
-    linear2: Linear<B>,
+    linear1: Linear,
+    linear2: Linear,
     activation: Relu,
 }
 
-impl<B: Backend> Model<B> {
-    pub fn forward(&self, images: Tensor<B, 3>) -> Tensor<B, 2> {
+impl Model {
+    pub fn forward(&self, images: Tensor<3>) -> Tensor<2> {
         let [batch_size, height, width] = images.dims();
 
         let x = images.reshape([batch_size, 1, height, width]);
@@ -49,7 +49,7 @@ pub struct ModelConfig {
 }
 
 impl ModelConfig {
-    pub fn init<B: Backend>(&self, device: &B::Device) -> Model<B> {
+    pub fn init(&self, device: &burn::tensor::Device) -> Model {
         Model {
             conv1: Conv2dConfig::new([1, 8], [3, 3]).init(device),
             conv2: Conv2dConfig::new([8, 16], [3, 3]).init(device),
